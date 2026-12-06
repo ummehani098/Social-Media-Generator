@@ -6,8 +6,8 @@
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        -2208,
-        -16
+        -2320,
+        -112
       ],
       "id": "2b6d6c7d-b0d9-4df8-95c9-5cb2da6dc9c1",
       "name": "Trigger Manually"
@@ -35,8 +35,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        -1840,
-        -16
+        -2080,
+        -112
       ],
       "id": "421c7e82-e43a-47c8-8be1-a0eceb794791",
       "name": "Set Idea and tone"
@@ -52,8 +52,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.2,
       "position": [
-        -1616,
-        304
+        -1856,
+        208
       ],
       "id": "2d90bf8b-0512-46e1-b2fa-77067296ff08",
       "name": "Google Gemini Chat Model 3.5 flash-lite",
@@ -71,8 +71,8 @@
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
       "typeVersion": 1.3,
       "position": [
-        -1472,
-        368
+        -1712,
+        272
       ],
       "id": "e53d2d88-8339-44b6-9bfc-da4d60e915bf",
       "name": "Output in json format",
@@ -85,21 +85,22 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -1264,
-        -16
+        -1504,
+        -112
       ],
       "id": "0972caca-027d-4ef1-b759-a8e5fe7c2f81",
       "name": "X character Validation"
     },
     {
       "parameters": {
-        "content": "Validation Rule\n279 characters = PASS\n280 characters = FAIL\nEmpty draft = FAIL"
+        "content": "Validation Rule\n279 characters = PASS\n280 characters = FAIL\nEmpty draft = FAIL",
+        "width": 208
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -1312,
-        -112
+        -1552,
+        -208
       ],
       "id": "407eaaa4-3b9e-4cdc-970a-47917e49da0d",
       "name": "Sticky Note"
@@ -113,8 +114,8 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -1952,
-        -272
+        -2192,
+        -368
       ],
       "id": "c6bf8069-1d7b-4e04-b02d-4a93cba7c7d9",
       "name": "Sticky Note1"
@@ -128,8 +129,8 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -1632,
-        -144
+        -1872,
+        -240
       ],
       "id": "553d48d4-c43e-4201-ab5b-6554ab1f9877",
       "name": "Sticky Note2"
@@ -144,8 +145,8 @@
       "type": "@n8n/n8n-nodes-langchain.chainLlm",
       "typeVersion": 1.9,
       "position": [
-        -1616,
-        -16
+        -1856,
+        -112
       ],
       "id": "d1ac55e1-9dba-42d2-b45f-0a059d0cc313",
       "name": "Generate three drafts",
@@ -162,8 +163,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.2,
       "position": [
-        -976,
-        224
+        -1216,
+        128
       ],
       "id": "3952c310-bc3e-4f0e-89dd-d978d400330d",
       "name": "Google Gemini Chat Model 3.5 flash-lite1",
@@ -181,8 +182,8 @@
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
       "typeVersion": 1.3,
       "position": [
-        -832,
-        224
+        -1072,
+        128
       ],
       "id": "02a2bfc4-edfe-469a-84e8-dbb48664a1cc",
       "name": "Output in json format1",
@@ -199,8 +200,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.2,
       "position": [
-        -624,
-        224
+        -896,
+        128
       ],
       "id": "a35ad1b1-7689-4d6c-843b-0c47b9b0d4b6",
       "name": "Google Gemini Chat Model 3.5 flash-lite2",
@@ -218,8 +219,8 @@
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
       "typeVersion": 1.3,
       "position": [
-        -480,
-        224
+        -752,
+        128
       ],
       "id": "e8772ade-6acd-4765-aaa7-d1e87ee6b309",
       "name": "Output in json format2",
@@ -228,15 +229,15 @@
     {
       "parameters": {
         "promptType": "define",
-        "text": "=ROLE\n\nYou are an expert social media content editor.\n\nTASK\n\nImprove social media drafts using reviewer scores and feedback.\n\nORIGINAL IDEA\n\n{{ $('Set Idea and tone').first().json.idea }}\n\nREQUESTED TONE\n\n{{ $('Set Idea and tone').first().json.tone }}\n\nREVIEWER INPUT\n\n{{ JSON.stringify($json) }}\n\nINSTRUCTIONS\n\nFor each platform:\n\nRead the original draft.\nCheck its reviewer score.\nIf score is below 7, rewrite it.\nIf score is 7 or above, preserve the original draft.\nKeep the original meaning and requested tone.\nRecalculate character counts.\nCHARACTER LIMITS\n\nLinkedIn: Maximum 3,000 characters.\n\nX: Maximum 279 characters.\n\nInstagram: Maximum 2,200 characters.\n\nREQUIRED OUTPUT\n\nReturn exactly this structure:\n\n{ \"linkedin\": { \"original_draft\": \"string\", \"draft\": \"string\", \"score\": 0, \"feedback\": \"string\", \"rewritten\": false, \"character_count\": 0 }, \"x\": { \"original_draft\": \"string\", \"draft\": \"string\", \"score\": 0, \"feedback\": \"string\", \"rewritten\": false, \"character_count\": 0 }, \"instagram\": { \"original_draft\": \"string\", \"draft\": \"string\", \"score\": 0, \"feedback\": \"string\", \"rewritten\": false, \"character_count\": 0 } }\n\nIMPORTANT:\n\nEvery platform must contain a non-empty draft.\nNever omit the x object.\nNever omit x.draft.\nNever return null for a draft.\nReturn valid structured JSON only.\nDo not include Markdown fences or explanations.",
+        "text": "ROLE\n\nYou are an expert social media content editor.\n\nTASK\n\nImprove social media drafts using reviewer scores and feedback.\n\nORIGINAL IDEA\n\n{{ $('Set Idea and tone').first().json.idea }}\n\nREQUESTED TONE\n\n{{ $('Set Idea and tone').first().json.tone }}\n\nREVIEWER INPUT\n\n{{ JSON.stringify($json) }}\n\nINSTRUCTIONS\n\nFor each platform:\n\nRead the original draft.\nCheck its reviewer score.\nIf score is below 7, rewrite it.\nIf score is 7 or above, preserve the original draft.\nKeep the original meaning and requested tone.\nRecalculate character counts.\nCHARACTER LIMITS\n\nLinkedIn: Maximum 3,000 characters.\n\nX: Maximum 279 characters.\n\nInstagram: Maximum 2,200 characters.\n\nREQUIRED OUTPUT\n\nReturn exactly this structure:\n\n{ \"linkedin\": { \"original_draft\": \"string\", \"draft\": \"string\", \"score\": 0, \"feedback\": \"string\", \"rewritten\": false, \"character_count\": 0 }, \"x\": { \"original_draft\": \"string\", \"draft\": \"string\", \"score\": 0, \"feedback\": \"string\", \"rewritten\": false, \"character_count\": 0 }, \"instagram\": { \"original_draft\": \"string\", \"draft\": \"string\", \"score\": 0, \"feedback\": \"string\", \"rewritten\": false, \"character_count\": 0 } }\n\nIMPORTANT:\n\nEvery platform must contain a non-empty draft.\nNever omit the x object.\nNever omit x.draft.\nNever return null for a draft.\nReturn valid structured JSON only.\nDo not include Markdown fences or explanations.",
         "hasOutputParser": true,
         "batching": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chainLlm",
       "typeVersion": 1.9,
       "position": [
-        -624,
-        -16
+        -896,
+        -112
       ],
       "id": "16bb7ed5-2a32-466e-9f5b-8489c1527664",
       "name": "AI Draft Rewriter",
@@ -249,8 +250,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -336,
-        -16
+        -608,
+        -112
       ],
       "id": "25daa31f-9848-4ec6-802e-fce5cf9a10cd",
       "name": "X character Validation1"
@@ -265,12 +266,54 @@
       "type": "@n8n/n8n-nodes-langchain.chainLlm",
       "typeVersion": 1.9,
       "position": [
-        -976,
-        -16
+        -1216,
+        -112
       ],
       "id": "a7252a9b-e115-4f89-b93b-2608fb509df5",
       "name": "AI Draft Reviewer",
       "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "content": "Reviewer step that scores each draft against a short checklist",
+        "width": 208
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1216,
+        -240
+      ],
+      "id": "3204524f-e217-4b1d-bfec-516e3cabf608",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "Rewrites any draft below our threshold.",
+        "width": 208
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -896,
+        -240
+      ],
+      "id": "51071ab2-b700-40a3-90c5-7014a4638863",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "Rewriter Validation Rule\n279 characters = PASS\n280 characters = FAIL\nEmpty draft = FAIL",
+        "width": 208
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -624,
+        -240
+      ],
+      "id": "9dfa2fac-a29d-4575-8439-a79cf597c840",
+      "name": "Sticky Note5"
     }
   ],
   "pinData": {},
@@ -413,7 +456,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "ad4cf0c6-f5a4-4175-902d-fa174bb9a71f",
+  "versionId": "82243617-0324-46d3-bf86-f325253e46a6",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "422a001d313b77600295cbfaef2cd7a138066e69a74cffba4d20494e6aec76be"

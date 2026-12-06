@@ -49,6 +49,17 @@ Platforms:
 - Character counts must be accurate.
 - Hashtags must be relevant.
 
+## Platform Character Limits
+
+LinkedIn
+Maximum: 3,000 characters.
+
+X
+Maximum: 279 characters.
+
+Instagram
+Maximum: 2,200 characters.
+
 ## n8n Workflow Rules
 
 - Use Structured Output Parser for AI output.
@@ -57,3 +68,27 @@ Platforms:
 - Handle API errors.
 - Never expose API keys or credentials.
 - Preserve original source ideas.
+
+
+## AI Draft Reviewer
+
+- Review LinkedIn, X and Instagram drafts.
+- Evaluate relevance, hook, clarity, engagement,
+  platform fit and tone.
+- Score each criterion from 1 to 10.
+- Calculate the overall score.
+- Approval threshold: 7/10.
+- Drafts scoring below 7 must be rewritten.
+- Drafts scoring 7 or higher should be preserved.
+- Include reviewer feedback.
+- Preserve original drafts for comparison.
+- Mark rewritten drafts with rewritten: true.
+- Mark approved unchanged drafts with rewritten: false.
+
+## Final Validation
+
+- Recheck X after rewriting.
+- X must remain below 280 characters.
+- Fail execution if the final X draft is empty.
+- Fail execution if the final X draft is 280 characters or longer.
+- Recalculate final character counts.
